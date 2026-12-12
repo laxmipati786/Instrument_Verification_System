@@ -1,176 +1,145 @@
-# Online Verification System for Weighing and Measuring Instruments
 
-A Django web application for the course **INT253: Web Development in Python using Django**.
-Shopkeepers register their weighing and measuring instruments and apply for verification online.
-Inspection officers review the applications, schedule inspections, record readings and issue digital
-certificates. Anyone can check a certificate on a public page, and administrators manage users,
-categories and reports.
+Online Verification System for Weighing and Measuring Instruments
 
-All data is stored in a database through the Django ORM (SQLite by default, MySQL or PostgreSQL optional).
+A full-stack Django web application developed for INT253: Web Development in Python using Django.
+This system digitizes the end-to-end verification workflow for commercial weighing and measuring instruments:
+• Shopkeepers register instruments, upload compliance documents, pay fees, and track applications.
+• Inspection Officers review submissions, schedule site visits, log calibration readings, and issue digital certificates.
+• Public Users verify certificate authenticity via a public lookup page or QR code.
+• Administrators oversee users, instrument categories, and analytical reports.
 
----
+🛠️ Tech Stack
 
-## 1. How to run the project
+• Backend: Python 3.10+, Django (ORM, Auth, Admin, Sessions)
+• Database: SQLite (Default), MySQL / PostgreSQL ready
+• Frontend: HTML5, CSS3, Django Template Language (DTL)
+• Utilities: ReportLab / QR Code generation for PDF certificates, CSV export
 
-You need **Python 3.10 or newer**. Check with `python --version` (use `python3` on macOS and Linux).
+🚀 Quick Start & Installation
 
-### Step 1: unzip and open a terminal in the project folder
-The folder that contains `manage.py`.
 
-### Step 2: create and activate a virtual environment
-Windows (Command Prompt or PowerShell):
-```
+Prerequisites
+
+Ensure Python 3.10 or newer is installed (python --version or python3 --version).
+
+1. Navigate to the Project Directory
+
+Unzip the archive and open your terminal inside the root folder (where manage.py is located).
+
+2. Set Up a Virtual Environment
+
+• Windows (Command Prompt / PowerShell):bash
 python -m venv venv
 venv\Scripts\activate
-```
-macOS or Linux:
-```
+Use code with caution.
+• macOS / Linux:bash
 python3 -m venv venv
 source venv/bin/activate
-```
+Use code with caution.
 
-### Step 3: install the requirements
-```
+3. Install Dependencies
+
+bash
 pip install -r requirements.txt
-```
+Use code with caution.
 
-### Step 4: create the database tables
-The migration files are created from the models, then applied to the database (syllabus Unit V):
-```
+4. Initialize the Database
+
+Generate and apply database migrations to create db.sqlite3:
+bash
 python manage.py makemigrations accounts instruments verification
 python manage.py migrate
-```
-This creates the file `db.sqlite3`, which is the database.
+Use code with caution.
 
-### Step 5: load demo data (recommended)
-```
+5. Load Demo Data (Recommended)
+
+Populate the database with sample categories, user groups, instruments, applications, and default accounts:
+bash
 python manage.py load_demo_data
-```
-It creates categories, user groups, three demo users, instruments and two sample applications.
+Use code with caution.
+Default Demo Credentials:
 
-| Role | Username | Password |
-|---|---|---|
-| Administrator | `admin` | `admin123` |
-| Inspection officer | `officer1` | `officer123` |
-| Shopkeeper | `shop1` | `shop123` |
+Role	Username	Password
+Administrator	admin	admin123
+Inspection Officer	officer1	officer123
+Shopkeeper	shop1	shop123
 
-To make your own administrator instead, run `python manage.py createsuperuser`.
+(Optional: Run python manage.py createsuperuser to create a custom admin account.)
 
-### Step 6: start the server
-```
+6. Run the Development Server
+
+bash
 python manage.py runserver
-```
-Open **http://127.0.0.1:8000/** in your browser. Stop the server with `Ctrl + C`.
+Use code with caution.
+• Main Application: http://127.0.0.1:8000/
+• Django Admin Panel: http://127.0.0.1:8000/admin/
+• Run Unit Tests: python manage.py test
 
-The Django admin site is at **http://127.0.0.1:8000/admin/** (log in as `admin`).
+🔄 End-to-End Workflow Walkthrough (~5 Minutes)
 
-### Run the tests
-```
-python manage.py test
-```
+1. Apply (Shopkeeper): Log in as shop1. Navigate to Instruments, select the pre-loaded Avery Scale (or add a new instrument), and click Apply for verification. Upload any small PDF, JPG, or PNG file and complete the simulated payment.
+2. Inspect & Approve (Officer): Log out and sign in as officer1. Open the pending application, click Start review, Schedule inspection, and Enter inspection results.
+	• Note: Readings within permissible error limits allow Approval (auto-generating a certificate); out-of-range readings restrict the action to Rejection.
+3. Download Certificate (Shopkeeper): Log back in as shop1, open the approved application, and download the Certificate PDF featuring an embedded QR code.
+4. Public Verification (Guest): Log out completely. Visit Check a certificate from the navigation bar and enter the certificate number from the PDF to verify its live status.
+5. Analytics (Administrator): Log in as admin and open Reports to view system metrics and export data to CSV.
 
----
+✨ Key Features & Status Flow
 
-## 2. Try the whole workflow (about 5 minutes)
 
-1. **Shopkeeper:** log in as `shop1`. Open *Instruments*, pick the Avery scale or register a new one, then *Apply for verification*. Upload any small PDF, JPG or PNG, then press *Pay* (practice payment, no money is charged).
-2. **Officer:** log out, log in as `officer1`. Open the application, *Start review*, *Schedule inspection*, then *Enter inspection results*. Readings within the permissible error can be approved, which issues the certificate. Readings outside the limit can only be rejected.
-3. **Shopkeeper:** log back in as `shop1`, open the application, and download the **certificate PDF**. It has a QR code.
-4. **Anyone, even logged out:** open *Check a certificate* and type the certificate number (for example the one in the PDF) to see whether it is valid or expired.
-5. **Administrator:** log in as `admin` and open *Reports*, including the CSV download.
+Role Capabilities
 
----
+• Shopkeeper: Account registration, instrument CRUD with search/filtering, document upload with file-type/size validation, simulated fee payment, application resubmission without double-charging, PDF certificate downloads, and renewal alerts.
+• Inspection Officer: Role-protected dashboard, application review queue, secure document viewer, inspection scheduling/rescheduling, error-limit validation on readings, and approval/rejection workflows.
+• Administrator: Summary dashboard (application counts & revenue), exportable CSV reports (by status, category, and monthly issuance), and full Django Admin access.
+• System Extras: Public certificate verification portal, QR-coded PDF generation, in-app & console email notifications, custom HTTP error pages (403, 404, 500), pagination, and automated test suites.
 
-## 3. Features
+Application Lifecycle
 
-**Shopkeeper:** register and log in, manage instruments (add, edit, delete, search, filter), apply with documents, pay the fee (simulated), follow the status, resubmit a rejected application, download certificates, see renewals that are due.
+Show Code
+Download diagram SVG
 
-**Officer:** secure login, queue of applications, view instrument details and documents, start review, schedule or reschedule an inspection, enter readings, approve (issues the certificate) or reject with a reason.
+📁 Project Structure
 
-**Administrator:** dashboard with counts and fees collected, reports (by status, by category, certificates per month) with CSV export, and the Django admin site for users, roles, groups, permissions, categories and all records.
+Show Code
+Download diagram SVG
 
-**Extras:** public certificate check page, certificate PDF with QR code, certificate expiry and renewal reminders, in-app notifications and email (printed in the terminal in development), role-based access control, file type and size validation, custom 403, 404 and 500 pages, pagination, unit tests, demo data command.
+📚 INT253 Syllabus Mapping
 
-### Application status flow
-Awaiting payment, Submitted, Under review, Inspection scheduled, Inspected, then either Certificate issued or Rejected. A rejected application can be corrected and submitted again without paying again.
 
----
+Unit	Syllabus Topic	Implementation Reference
+Unit I	Project/App Structure & manage.py	verification_system/settings.py, accounts/, instruments/, verification/
+Unit II	URL Routing, Views & HTTP Responses	*/urls.py (<int:pk>, <str:number>), @require_POST, FileResponse (PDF/CSV)
+Unit II	Custom Error Handling	handler403/404/500 in verification_system/urls.py, templates/404.html
+Unit III	Templates, DTL Tags & Inheritance	{% extends 'base.html' %}, {% for %}, {% if %}, {% url %} across templates/
+Unit III	Debugging & Unit Testing	DEBUG = True tracebacks; tests.py inside each app
+Unit IV	Forms, Validation & CSRF	*/forms.py (clean_* validators), GET search forms, {% csrf_token %}
+Unit IV	Post/Redirect/Get Pattern	All state-changing POST views conclude with redirect(...)
+Unit V	Models, ORM & Migrations	*/models.py (ForeignKey relationships), makemigrations / migrate
+Unit V	Django Admin & Permissions	*/admin.py, group & permission seeding in load_demo_data.py
+Unit VI	Cookies & Sessions	last_visit cookie & recent_instruments session in dashboard/detail views
+Unit VI	Authentication & Access Control	LoginView, LogoutView, @login_required, custom @role_required decorator
 
-## 4. Project structure
-
-```
-instrument_verification_system/
-├── manage.py
-├── requirements.txt
-├── verification_system/      project settings and root URLs (settings.py, urls.py, wsgi.py)
-├── accounts/                 users: Profile with role, registration, login/logout, role decorator
-├── instruments/              Category and Instrument models, CRUD views
-├── verification/             Application, Document, Payment, Inspection, Certificate, Notification
-│   ├── views.py              shopkeeper, officer, admin and public views
-│   ├── services.py           notifications and certificate issuing
-│   ├── pdf.py                certificate PDF with QR code
-│   └── management/commands/load_demo_data.py
-├── templates/                base.html and one template per page
-└── static/css/style.css
-```
-
----
-
-## 5. Where each syllabus topic is used
-
-| Unit | Topic | Where to look |
-|---|---|---|
-| I | Project and apps, `manage.py`, app structure | `verification_system/settings.py`, the three apps, `manage.py` commands in this README |
-| II | Views, URL mapping, URL parameters | `*/urls.py` (for example `applications/<int:pk>/`, `verify/<str:number>/`), `*/views.py` |
-| II | HTTP methods, requests and responses | `@require_POST` views, `request.GET`, `request.POST`, `FileResponse`, CSV and PDF responses |
-| II | Error handling | `handler403/404/500` in `verification_system/urls.py`, `error_*` views, `templates/404.html` etc. |
-| III | Templates, DTL tags, variables, loops, conditions | everything in `templates/`, for example `{% for %}`, `{% if %}`, `{% url %}`, filters |
-| III | Template inheritance | `{% extends 'base.html' %}` in every page |
-| III | Debugging and testing | `DEBUG = True` debug page; `tests.py` in every app |
-| IV | Forms, GET and POST, validation | `forms.py` in every app (`clean_*` methods, validators), search forms use GET |
-| IV | CSRF | `CsrfViewMiddleware` in settings and `{% csrf_token %}` in every POST form |
-| IV | POST redirect | every successful POST view ends with `redirect(...)` |
-| V | Models, ForeignKey, migrations | `*/models.py`, `makemigrations` and `migrate` |
-| V | ORM, shell | `python manage.py shell`, for example `Application.objects.filter(status="submitted")` |
-| V | Django Admin, groups, permissions | `*/admin.py`, `load_demo_data` creates the groups and permissions |
-| V | Database configuration | `DATABASES` in `settings.py` (SQLite, MySQL example included) |
-| VI | Cookies and sessions | `last_visit` cookie and `recent_instruments` session in `owner_dashboard` and `instrument_detail` |
-| VI | Users, login, logout | `accounts/` app, `LoginView`, `LogoutView`, `login()` in `register` |
-| VI | Securing views | `@login_required`, `role_required` in `accounts/decorators.py` |
-
-Try the ORM in the shell:
-```
+Quick ORM Shell Test:
+bash
 python manage.py shell
 >>> from verification.models import Application
 >>> Application.objects.filter(status="submitted").count()
 >>> Application.objects.select_related("instrument").first()
-```
+Use code with caution.
 
----
+⚙️ Configuration & Production Notes
 
-## 6. Using MySQL or PostgreSQL instead of SQLite
+• Switching to MySQL / PostgreSQL: Open verification_system/settings.py, uncomment the DATABASES block provided for MySQL, create an empty database (CREATE DATABASE verification_db;), install mysqlclient or psycopg2-binary, and re-run migrate and load_demo_data.
+• Document Security: Uploaded files reside in media/documents/ and are served exclusively through an authenticated view restricted to the applicant and inspection officers.
+• Previewing Custom Error Pages: Set DEBUG = False and ALLOWED_HOSTS = ["127.0.0.1", "localhost"] in settings.py, then run python manage.py runserver --insecure.
+• Deployment Checklist: Generate a new SECRET_KEY, set DEBUG = False, configure ALLOWED_HOSTS, and integrate a live payment gateway (e.g., Razorpay) in place of the simulated pay view.
 
-Open `verification_system/settings.py`. A ready MySQL block is included as a comment under `DATABASES`.
-Create an empty database first (for example `CREATE DATABASE verification_db;`), install the driver
-(`pip install mysqlclient` or `pip install psycopg2-binary`), put your credentials in the block, then run
-`python manage.py migrate` and `python manage.py load_demo_data` again.
+Troubleshooting
 
----
 
-## 7. Notes
-
-- **Payment is simulated.** The payment page stores a payment record with a transaction number. A real gateway (for example Razorpay) can replace the `pay` view later.
-- **Uploaded documents** are saved in `media/documents/` and are only served through a view that checks that the person is the applicant or an officer.
-- **Custom 404 and 500 pages** show when `DEBUG = False`. To preview them, set `DEBUG = False` and `ALLOWED_HOSTS = ["127.0.0.1", "localhost"]` in `settings.py`, then run `python manage.py runserver --insecure` so the stylesheet still loads.
-- Before putting the site on a real server, change `SECRET_KEY`, set `DEBUG = False` and configure `ALLOWED_HOSTS`.
-- If `makemigrations` says "No changes detected", make sure you included the app names as shown in Step 4.
-
-### Common problems
-| Problem | Fix |
-|---|---|
-| `No module named django` | Activate the virtual environment, then run `pip install -r requirements.txt` |
-| `no such table` error | Run `python manage.py migrate` |
-| Port already in use | Run `python manage.py runserver 8080` |
-| Forgot the demo passwords | Run `python manage.py changepassword admin` |
-#   I n s t r u m e n t - v e r i f i c a t i o n  
- 
+Issue	Solution
+No module named django	Activate your virtual environment and run pip install -r requirements.txt
+no such table error	Run python manage.py migrate
+Port already in use	Start the server on a different port: python manage.py runserver 8080
+Forgot demo password	Reset via CLI: python manage.py changepassword admin
